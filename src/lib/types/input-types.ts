@@ -24,4 +24,5 @@ export type InputFieldProps<T extends FieldValues> = {
   name: Path<T>;
   label?: string;
   mask?: MaskKeys;
+  labelClassName?: string;
 } & React.InputHTMLAttributes<HTMLInputElement>;

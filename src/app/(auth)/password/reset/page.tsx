@@ -72,7 +72,8 @@ export default function Reset() {
                     name="email"
                     placeholder="Email"
                     label="Email*"
-                    className="col-span-2"
+                    className="col-span-2 text-black"
+                    labelClassName="text-black"
                     control={Form.control}
                   />
                 </FieldGroup>

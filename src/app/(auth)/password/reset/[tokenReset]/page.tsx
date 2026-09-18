@@ -83,7 +83,8 @@ export default function ResetToken({ params }: { params: IParams }) {
                     name="token"
                     placeholder="Token"
                     label="Token*"
-                    className="col-span-2 hidden"
+                    className="col-span-2 hidden "
+                    labelClassName="text-black"
                     control={PasswordForm.control}
                   />
                   <div className="relative col-span-2">
@@ -93,6 +94,7 @@ export default function ResetToken({ params }: { params: IParams }) {
                       name="password"
                       placeholder="Senha"
                       label="Senha*"
+                      labelClassName="text-black"
                       control={PasswordForm.control}
                     />
                     <button
@@ -117,6 +119,7 @@ export default function ResetToken({ params }: { params: IParams }) {
                       name="confirmPassword"
                       placeholder="Confirmar Senha"
                       label="Confirmar Senha*"
+                      labelClassName="text-black"
                       control={PasswordForm.control}
                     />
                     <button

@@ -61,7 +61,7 @@ export default function Signin() {
                 onSubmit={loginForm.handleSubmit(onSubmit)}
                 noValidate
               >
-                <FieldGroup className="grid grid-cols-2  gap-1 ">
+                <FieldGroup className="grid grid-cols-2  gap-4 mt-2 text-black!  ">
                   <RHFInput<LoginFormData>
                     id="email"
                     type="email"
@@ -69,15 +69,17 @@ export default function Signin() {
                     placeholder="Email"
                     label="Email*"
                     className="col-span-2"
+                    labelClassName="text-black"
                     control={loginForm.control}
                   />
-                  <div className="relative col-span-2">
+                  <div className="relative col-span-2 !text-black">
                     <RHFInput<LoginFormData>
                       id="password"
                       type={showPassword ? "text" : "password"}
                       name="password"
                       placeholder="Senha"
                       label="Senha*"
+                      labelClassName="text-black"
                       control={loginForm.control}
                     />
                     <button

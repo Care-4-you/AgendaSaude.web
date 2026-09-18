@@ -10,6 +10,7 @@ export function RHFInput<T extends FieldValues>({
   control,
   name,
   label,
+  labelClassName = "text-white",
   mask = "NONE",
   type,
   ...props
@@ -21,7 +22,7 @@ export function RHFInput<T extends FieldValues>({
       render={({ field, fieldState }) => (
         <Field data-invalid={fieldState.invalid} {...props}>
           {label && (
-            <FieldLabel htmlFor={field.name} className="text-white">
+            <FieldLabel htmlFor={field.name} className={labelClassName}>
               {label}
             </FieldLabel>
           )}

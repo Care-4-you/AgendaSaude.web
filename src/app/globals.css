@@ -184,3 +184,41 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .scroll-custom::-webkit-scrollbar-thumb:hover {
   background-color: #374151;
 }
+
+/* 
+@keyframes notification-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes notification-panel-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.98);
+  }
+}
+
+.notification-panel-enter {
+  animation: notification-panel-enter 220ms ease-out both;
+}
+
+.notification-panel-exit {
+  animation: notification-panel-exit 180ms ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification-panel-enter,
+  .notification-panel-exit {
+    animation-duration: 1ms;
+  }
+} */

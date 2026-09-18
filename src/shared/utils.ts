@@ -35,101 +35,284 @@ export const councilsTypes = [
   { value: "CREFITO", label: "CREFITO" }
 ];
 
-export const notification = [
-  {
-    id: 1,
-    title: "Solicitação de vínculo",
-    mensagem:
-      "A clínica Vitalize pediu que você se adicionasse ao seu quadro de pacientes. Você aprova?",
-    confimation: true
-  },
-  {
-    id: 2,
-    title: "Consulta cancelada",
-    mensagem:
-      "A paciente Mônica Mauro França cancelou a consulta no dia 21/03/2026 às 09:30 com o médico Luiz Carlos.",
-    confimation: false
-  },
-  {
-    id: 3,
-    title: "Desvínculo",
-    mensagem: "A clínica Romero fez desvínculo você do seu quadro de médicos.",
-    confimation: false
-  },
-  {
-    id: 4,
-    title: "Tratamento cadastrado",
-    mensagem:
-      "A consulta realizada no dia 18/02/2026 às 16:00 com o médico Luiz Carlos teve a indicação de um tratamento. Favor verificar sua lista de tratamentos para receber seu relatório de gastos.",
-    confimation: true
-  },
-  {
-    id: 5,
-    title: "Solicitação de desvínculo",
-    mensagem:
-      "A médica Paula Farias deseja deixar de fazer parte do seu quadro de médicos. Você aceita?",
-    confimation: true
-  },
-  {
-    id: 6,
-    title: "Consulta de reavaliação",
-    mensagem:
-      "O médico Luiz Carlos deseja que a consulta de reavaliação de sua queixa clínica seja realizada no dia 24/03/2026 às 13:00. Você confirma o recebimento?",
-    confimation: false
-  },
-  {
-    id: 1713350000000,
-    mensagem:
-      "A agenda do Dr. Paulo está lotada hoje à tarde. Horário livre disponível: Um horário ficou.....",
-    confimation: false,
-    title: "Agenda cheia no período"
-  },
-  {
-    id: 1713350001000,
-    mensagem: "O Dr. Ricardo alterou seus horários de atendimento.....",
-    confimation: false,
-    title: "Alteração na agenda"
-  },
-  {
-    id: 1713350003000,
-    mensagem:
-      "A agenda do Dr. Paulo está lotada hoje à tarde. Horário livre disponível: Um horário ficou.....",
-    confimation: false,
-    title: "Agenda cheia no período"
-  },
-  {
-    id: 1713350006000,
-    mensagem: "O Dr. Ricardo alterou seus horários de atendimento.....",
-    confimation: false,
-    title: "Alteração na agenda"
-  },
-  {
-    id: 1713350009000,
-    mensagem:
-      "A agenda do Dr. Paulo está lotada hoje à tarde. Horário livre disponível: Um horário ficou.....",
-    confimation: false,
-    title: "Agenda cheia no período"
-  },
-  {
-    id: 1713350012000,
-    mensagem: "O Dr. Ricardo alterou seus horários de atendimento.....",
-    confimation: false,
-    title: "Alteração na agenda"
-  },
-  {
-    id: 1713350015000,
-    mensagem:
-      "A agenda do Dr. Paulo está lotada hoje à tarde. Horário livre disponível: Um horário ficou.....",
-    confimation: false,
-    title: "Agenda cheia no período"
-  },
-  {
-    id: 1713350018000,
-    mensagem: "O Dr. Ricardo alterou seus horários de atendimento.....",
-    confimation: false,
-    title: "Alteração na agenda"
-  }
-];
+export const notification = {
+  USER: [
+    {
+      id: 1,
+      title: "Solicitação de vínculo",
+      mensagem:
+        "A clínica Vitalize pediu que você se adicionasse ao seu quadro de pacientes. Você aprova?",
+      confimation: false,
+    },
+    {
+      id: 2,
+      title: "Tratamento cadastrado",
+      mensagem:
+        "O médico Luiz Carlos cadastrou um novo tratamento para você. Favor verificar sua lista de tratamentos.",
+      confimation: false,
+    },
+    {
+      id: 3,
+      title: "Consulta agendada",
+      mensagem:
+        "Sua consulta com o médico Luiz Carlos foi agendada para o dia 24/03/2026 às 13:00.",
+      confimation: false,
+    },
+    {
+      id: 4,
+      title: "Consulta cancelada",
+      mensagem:
+        "Sua consulta com o médico Ricardo Alves, marcada para o dia 25/03/2026 às 09:30, foi cancelada.",
+      confimation: false,
+    },
+    {
+      id: 5,
+      title: "Solicitação de desvínculo",
+      mensagem:
+        "A médica Paula Farias deseja deixar de fazer parte do seu quadro de médicos. Você aceita?",
+      confimation: false,
+    },
+    {
+      id: 6,
+      title: "Consulta de reavaliação",
+      mensagem:
+        "O médico Luiz Carlos deseja realizar uma consulta de reavaliação no dia 28/03/2026 às 15:00. Você confirma?",
+      confimation: false,
+    },
+    {
+      id: 7,
+      title: "Alteração na agenda",
+      mensagem:
+        "O médico Ricardo alterou seus horários de atendimento. Verifique os novos horários disponíveis.",
+      confimation: false,
+    },
+    {
+      id: 8,
+      title: "Lembrete de consulta",
+      mensagem:
+        "Você possui uma consulta amanhã às 10:00 com a médica Paula Farias.",
+      confimation: false,
+    },
+    {
+      id: 9,
+      title: "Novo relatório disponível",
+      mensagem:
+        "O relatório da sua última consulta já está disponível para visualização.",
+      confimation: false,
+    },
+    {
+      id: 10,
+      title: "Exame solicitado",
+      mensagem:
+        "O médico Luiz Carlos solicitou novos exames. Consulte os detalhes na área de exames.",
+      confimation: false,
+    },
+    {
+      id: 11,
+      title: "Resultado de exame",
+      mensagem:
+        "O resultado do exame realizado no laboratório está disponível para consulta.",
+      confimation: false,
+    },
+    {
+      id: 12,
+      title: "Agenda cheia no período",
+      mensagem:
+        "A agenda do Dr. Paulo está lotada hoje à tarde. Um novo horário ficou disponível.",
+      confimation: false,
+    },
+    {
+      id: 13,
+      title: "Novo tratamento",
+      mensagem:
+        "Foi registrado um novo tratamento relacionado à sua consulta mais recente.",
+      confimation: false,
+    },
+    {
+      id: 14,
+      title: "Pagamento registrado",
+      mensagem:
+        "O pagamento referente à sua última consulta foi registrado com sucesso.",
+      confimation: false,
+    },
+    {
+      id: 15,
+      title: "Atualização cadastral",
+      mensagem:
+        "Seus dados cadastrais foram atualizados. Caso não reconheça essa alteração, verifique sua conta.",
+      confimation: false,
+    },
+  ],
+
+  paciente: [
+    {
+      id: 16,
+      title: "Solicitação de desvínculo",
+      mensagem:
+        "A médica Paula Farias deseja deixar de fazer parte do seu quadro de médicos. Você aceita?",
+      confimation: false,
+    },
+    {
+      id: 17,
+      title: "Novo médico",
+      mensagem:
+        "O médico Carlos Eduardo solicitou vínculo com a clínica. Deseja aprovar a solicitação?",
+      confimation: false,
+    },
+    {
+      id: 18,
+      title: "Novo paciente",
+      mensagem:
+        "A paciente Mônica Mauro França solicitou vínculo com a clínica. Você deseja aprovar?",
+      confimation: false,
+    },
+    {
+      id: 19,
+      title: "Consulta cancelada",
+      mensagem:
+        "A paciente Ana Carolina cancelou a consulta marcada para o dia 21/03/2026 às 09:30.",
+      confimation: false,
+    },
+    {
+      id: 20,
+      title: "Alteração na agenda",
+      mensagem:
+        "O médico Luiz Carlos alterou seus horários de atendimento para esta semana.",
+      confimation: false,
+    },
+    {
+      id: 21,
+      title: "Novo agendamento",
+      mensagem:
+        "Uma nova consulta foi agendada com o médico Ricardo Alves para o dia 26/03/2026 às 14:00.",
+      confimation: false,
+    },
+    {
+      id: 22,
+      title: "Solicitação de vínculo",
+      mensagem:
+        "A médica Fernanda Souza deseja fazer parte do quadro de profissionais da clínica.",
+      confimation: false,
+    },
+    {
+      id: 23,
+      title: "Desvínculo realizado",
+      mensagem:
+        "O médico Marcelo Santos foi desvinculado do quadro de profissionais da clínica.",
+      confimation: false,
+    },
+    {
+      id: 24,
+      title: "Agenda cheia no período",
+      mensagem:
+        "A agenda do Dr. Paulo está lotada hoje à tarde. Um horário foi liberado.",
+      confimation: false,
+    },
+    {
+      id: 25,
+      title: "Novo tratamento",
+      mensagem:
+        "O médico Luiz Carlos cadastrou um novo tratamento para um dos pacientes da clínica.",
+      confimation: false,
+    },
+    {
+      id: 26,
+      title: "Paciente aguardando aprovação",
+      mensagem:
+        "Existe uma nova solicitação de paciente aguardando aprovação no quadro da clínica.",
+      confimation: false,
+    },
+    {
+      id: 27,
+      title: "Consulta concluída",
+      mensagem:
+        "A consulta da paciente Juliana Martins com o Dr. Ricardo foi registrada como concluída.",
+      confimation: false,
+    },
+
+  ],
+
+  medico: [
+    {
+      id: 31,
+      title: "Solicitação de vínculo",
+      mensagem:
+        "A clínica Vitalize solicitou que você faça parte do quadro de médicos. Você aprova?",
+      confimation: true,
+    },
+    {
+      id: 32,
+      title: "Solicitação de desvínculo",
+      mensagem:
+        "A clínica Romero solicitou seu desvínculo do quadro de médicos. Você aceita?",
+      confimation: true,
+    },
+    {
+      id: 33,
+      title: "Nova consulta",
+      mensagem:
+        "Uma nova consulta foi agendada com a paciente Mônica Mauro França para o dia 24/03/2026 às 09:30.",
+      confimation: true,
+    },
+    {
+      id: 34,
+      title: "Consulta cancelada",
+      mensagem:
+        "A paciente Ana Carolina cancelou a consulta marcada para o dia 25/03/2026 às 10:00.",
+      confimation: true,
+    },
+    {
+      id: 35,
+      title: "Reavaliação solicitada",
+      mensagem:
+        "A paciente Juliana Martins possui uma consulta de reavaliação pendente de confirmação.",
+      confimation: true,
+    },
+    {
+      id: 36,
+      title: "Alteração na agenda",
+      mensagem:
+        "Seus horários de atendimento foram alterados. Confira sua agenda para visualizar as mudanças.",
+      confimation: true,
+    },
+    {
+      id: 37,
+      title: "Novo paciente",
+      mensagem:
+        "O paciente Carlos Eduardo solicitou vínculo ao seu quadro de pacientes.",
+      confimation: true,
+    },
+    {
+      id: 38,
+      title: "Solicitação de vínculo",
+      mensagem:
+        "A paciente Fernanda Souza deseja fazer parte do seu quadro de pacientes.",
+      confimation: true,
+    },
+    {
+      id: 39,
+      title: "Tratamento cadastrado",
+      mensagem:
+        "O tratamento indicado durante a consulta da paciente Mônica foi cadastrado com sucesso.",
+      confimation:  false,
+    },
+    {
+      id: 40,
+      title: "Exame disponível",
+      mensagem:
+        "O resultado do exame da paciente Ana Carolina está disponível para consulta.",
+      confimation: true,
+    },
+    {
+      id: 41,
+      title: "Agenda cheia no período",
+      mensagem:
+        "Sua agenda está lotada durante o período da tarde. Um novo horário foi disponibilizado.",
+      confimation: false,
+    },
+
+  ],
+};
 
 export const convenios = [
   { value: "semConvenios", label: "Sem convênios" },
