@@ -17,9 +17,9 @@ import {
 import { useAuth } from "@/hooks/auth";
 import { ChevronLeft, Loader2 } from "lucide-react";
 
+import { SuccessCheck } from "../../../../../components/ui/success-check";
 import { useChangeEmailAndPassword } from "./_hook/useEmailPassword";
 import { ChangeEmailAndPasswordFormData } from "./_schema/Email-password-schema";
-import { SuccessCheck } from "../../../../../components/ui/success-check";
 
 export default function Page() {
   const router = useRouter();
@@ -41,8 +41,8 @@ export default function Page() {
     console.log(data);
     setOpenModal(true);
   };
-  
-    const confirmAndCloseModal = () => {
+
+  const confirmAndCloseModal = () => {
     setIsConfirmed(true);
     const timer = setTimeout(() => {
       signOut();
@@ -129,64 +129,63 @@ export default function Page() {
 
       <DialogComponentChangePhoto />
 
-      
-       <Dialog
-              open={openModal}
-              defaultOpen={openModal}
-              modal
-              onOpenChange={backtoLogin}
-            >
-              <DialogContent className="max-w-2xl gap-6 rounded-2xl p-8">
-                {isConfirmed ? (
-                  <div className="flex flex-col items-center gap-4 text-center">
-                    <SuccessCheck />
-      
-                    <DialogTitle className="font-museo text-2xl font-bold text-agenda-saude-purple-200">
-                      Dados alterados com sucesso!
-                    </DialogTitle>
-                  </div>
-                ) : (
-                  <div className="flex flex-col gap-6">
-                    <div className="flex flex-col gap-2 text-center">
-                      <DialogTitle className="font-museo text-2xl font-bold text-agenda-saude-purple-200">
-                        Deseja realmente trocar seu e-mail e/ou sua senha?
-                      </DialogTitle>
-      
-                      <DialogDescription className="font-poppins text-base text-slate-500">
-                        Caso seja selecionado CONFIRMAR, você será obrigado a acessar
-                        o sistema com os novos dados.
-                      </DialogDescription>
-                    </div>
-      
-                    <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-                      <button
-                        type="button"
-                        disabled={isConfirmed}
-                        onClick={backtoLogin}
-                        className="rounded-lg border border-slate-300 px-10 py-2.5 font-poppins text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        Cancelar
-                      </button>
-      
-                      <button
-                        type="button"
-                        disabled={isConfirmed}
-                        onClick={confirmAndCloseModal}
-                        className="flex items-center justify-center gap-2 rounded-lg bg-agenda-saude-purple-100 px-10 py-2.5 font-poppins text-sm font-semibold text-white shadow-md transition-colors hover:bg-agenda-saude-purple-200 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
-                      >
-                        {isConfirmed && (
-                          <Loader2
-                            className="h-4 w-4 animate-spin"
-                            aria-hidden="true"
-                          />
-                        )}
-                        {isConfirmed ? "Confirmando..." : "Confirmar"}
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </DialogContent>
-            </Dialog>
+      <Dialog
+        open={openModal}
+        defaultOpen={openModal}
+        modal
+        onOpenChange={backtoLogin}
+      >
+        <DialogContent className="max-w-2xl gap-6 rounded-2xl p-8">
+          {isConfirmed ? (
+            <div className="flex flex-col items-center gap-4 text-center">
+              <SuccessCheck />
+
+              <DialogTitle className="font-museo text-2xl font-bold text-agenda-saude-purple-200">
+                Dados alterados com sucesso!
+              </DialogTitle>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-2 text-center">
+                <DialogTitle className="font-museo text-2xl font-bold text-agenda-saude-purple-200">
+                  Deseja realmente trocar seu e-mail e/ou sua senha?
+                </DialogTitle>
+
+                <DialogDescription className="font-poppins text-base text-slate-500">
+                  Caso seja selecionado CONFIRMAR, você será obrigado a acessar
+                  o sistema com os novos dados.
+                </DialogDescription>
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
+                <button
+                  type="button"
+                  disabled={isConfirmed}
+                  onClick={backtoLogin}
+                  className="rounded-lg border border-slate-300 px-10 py-2.5 font-poppins text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Cancelar
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isConfirmed}
+                  onClick={confirmAndCloseModal}
+                  className="flex items-center justify-center gap-2 rounded-lg bg-agenda-saude-purple-100 px-10 py-2.5 font-poppins text-sm font-semibold text-white shadow-md transition-colors hover:bg-agenda-saude-purple-200 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
+                >
+                  {isConfirmed && (
+                    <Loader2
+                      className="h-4 w-4 animate-spin"
+                      aria-hidden="true"
+                    />
+                  )}
+                  {isConfirmed ? "Confirmando..." : "Confirmar"}
+                </button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

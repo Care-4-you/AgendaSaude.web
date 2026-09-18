@@ -1,11 +1,13 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { useAuth } from '@/hooks/auth'
-import { notification } from '@/shared/utils'
-import { X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { ScrollArea } from '@/components/ui/scroll-area'
+import { useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { useAuth } from "@/hooks/auth";
+import { X } from "lucide-react";
+
+import { notification } from "@/shared/utils";
 
 export type UserType = "USER" | "paciente" | "medico";
 
@@ -17,7 +19,6 @@ export type Notification = {
 };
 
 export type Notifications = Record<UserType, Notification[]>;
-
 
 // const notifications: Notification[] = [
 //   {
@@ -66,18 +67,15 @@ export type Notifications = Record<UserType, Notification[]>;
 //   },
 // ]
 
-export function NotificationBar({
-  onClose,
-}: {
-  onClose: () => void
-}) {
-
+export function NotificationBar({ onClose }: { onClose: () => void }) {
   const { user } = useAuth();
-  const [readIds, setReadIds] = useState<number[]>([])
-  const visibleNotifications = notification[user?.role]
+  const [readIds, setReadIds] = useState<number[]>([]);
+  const visibleNotifications = notification[user?.role];
 
   function markAsRead(id: number) {
-    setReadIds((current) => (current.includes(id) ? current : [...current, id]))
+    setReadIds((current) =>
+      current.includes(id) ? current : [...current, id]
+    );
   }
 
   return (
@@ -87,32 +85,62 @@ export function NotificationBar({
     >
       <header className="flex items-center justify-between pb-8">
         <h1 className="text-[24px] font-bold tracking-tight">Notificações</h1>
-        <Button variant="ghost" size="icon" className="size-9 rounded-full text-black hover:bg-black/5" aria-label="Fechar notificações" onClick={onClose}>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-9 rounded-full text-black hover:bg-black/5"
+          aria-label="Fechar notificações"
+          onClick={onClose}
+        >
           <X data-icon="inline-start" strokeWidth={1.5} />
         </Button>
       </header>
       <ScrollArea className="h-[calc(100vh-150px)] max-h-[650px] pr-1">
         <div className="flex flex-col gap-2">
           {visibleNotifications.map((item) => {
-            const isRead = readIds.includes(item.id)
+            const isRead = readIds.includes(item.id);
             return (
-              <article key={item.id} className={`relative rounded-xl bg-[#d1e0dc] px-[18px] py-5 transition-opacity ${isRead ? 'opacity-60' : ''}`}>
-                <Button variant="ghost" size="icon" className="absolute right-2 top-2 size-7 rounded-full text-black hover:bg-black/5" aria-label={`Fechar notificação de ${item.title}`} onClick={() => markAsRead(item.id)}>
+              <article
+                key={item.id}
+                className={`relative rounded-xl bg-[#d1e0dc] px-[18px] py-5 transition-opacity ${isRead ? "opacity-60" : ""}`}
+              >
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-2 top-2 size-7 rounded-full text-black hover:bg-black/5"
+                  aria-label={`Fechar notificação de ${item.title}`}
+                  onClick={() => markAsRead(item.id)}
+                >
                   <X data-icon="inline-start" strokeWidth={1.5} />
                 </Button>
-                <h2 className="pr-8 text-[16px] font-bold leading-6">{item.title}</h2>
-                <p className="mt-2 max-w-[360px] text-[13px] leading-[1.25]">{item.mensagem}</p>
+                <h2 className="pr-8 text-[16px] font-bold leading-6">
+                  {item.title}
+                </h2>
+                <p className="mt-2 max-w-[360px] text-[13px] leading-[1.25]">
+                  {item.mensagem}
+                </p>
                 {item.confimation === true ? (
                   <div className="mt-3 flex justify-end gap-2">
-                    <Button variant="secondary" className="h-9 rounded-md bg-white px-7 text-sm font-normal text-black hover:bg-white/80" onClick={() => markAsRead(item.id)}>Não</Button>
-                    <Button className="h-9 rounded-md bg-[#073254] px-7 text-sm font-normal text-white hover:bg-[#073254]/90" onClick={() => markAsRead(item.id)}>Sim</Button>
+                    <Button
+                      variant="secondary"
+                      className="h-9 rounded-md bg-white px-7 text-sm font-normal text-black hover:bg-white/80"
+                      onClick={() => markAsRead(item.id)}
+                    >
+                      Não
+                    </Button>
+                    <Button
+                      className="h-9 rounded-md bg-[#073254] px-7 text-sm font-normal text-white hover:bg-[#073254]/90"
+                      onClick={() => markAsRead(item.id)}
+                    >
+                      Sim
+                    </Button>
                   </div>
                 ) : null}
               </article>
-            )
+            );
           })}
         </div>
       </ScrollArea>
     </section>
-  )
+  );
 }

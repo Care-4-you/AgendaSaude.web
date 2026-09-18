@@ -82,7 +82,7 @@ export default function Page() {
                 type="text"
                 className="input-with-icon col-span-2 "
                 placeholder="Nome da clínica "
-                label={ isClinic ? "Nome da clínica*" : "Nome do paciente*"}
+                label={isClinic ? "Nome da clínica*" : "Nome do paciente*"}
                 name="name"
                 control={control}
               />

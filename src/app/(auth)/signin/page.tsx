@@ -61,7 +61,7 @@ export default function Signin() {
                 onSubmit={loginForm.handleSubmit(onSubmit)}
                 noValidate
               >
-                <FieldGroup className="grid grid-cols-2  gap-4 mt-2 text-black!  ">
+                <FieldGroup className="text-black! mt-2  grid grid-cols-2 gap-4  ">
                   <RHFInput<LoginFormData>
                     id="email"
                     type="email"

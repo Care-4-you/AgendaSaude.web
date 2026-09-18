@@ -8,20 +8,16 @@ import { RiImageEditFill } from "react-icons/ri";
 
 import logo from "@/assets/logo_agenda_saude.png";
 import { default as LayoutContainer } from "@/components/layout/container";
+import { NotificationBar } from "@/components/notification/notificacaoBar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger
 } from "@/components/ui/popover";
 import { useAuth } from "@/hooks/auth";
-import { NotificationBar } from "@/components/notification/notificacaoBar";
 import { Bell, Mails } from "lucide-react";
 
 import { notification } from "@/shared/utils";
@@ -62,7 +58,6 @@ export default function Header() {
     };
   }, [profilePopoverOpen, isNotificationsOpen]);
 
- 
   const role = user?.role;
   const isAuthenticated = user && user.name && user.email;
   const accountPath =
@@ -110,7 +105,6 @@ export default function Header() {
             </div>
           ) : (
             <>
-          
               <div className="relative flex items-center justify-center gap-x-4  ">
                 <Popover
                   open={isNotificationsOpen}
@@ -134,9 +128,11 @@ export default function Header() {
                     id="notification-panel"
                     align="end"
                     sideOffset={16}
-                    className=" w-screen sm:w-[min(487px,calc(100vw))] border-none bg-transparent p-0"
+                    className=" w-screen border-none bg-transparent p-0 sm:w-[min(487px,calc(100vw))]"
                   >
-                    <NotificationBar onClose={() => setIsNotificationsOpen(false)} />
+                    <NotificationBar
+                      onClose={() => setIsNotificationsOpen(false)}
+                    />
                   </PopoverContent>
                 </Popover>
                 <Popover

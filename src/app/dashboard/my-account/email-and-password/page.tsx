@@ -16,9 +16,9 @@ import { useAuth } from "@/hooks/auth";
 import { ChevronLeft, Loader2 } from "lucide-react";
 
 import { Button } from "../../../../components/ui/button";
+import { SuccessCheck } from "../../../../components/ui/success-check";
 import { useChangeEmailAndPassword } from "./_hook/useEmailPassword";
 import { ChangeEmailAndPasswordFormData } from "./_schema/Email-password-schema";
-import { SuccessCheck } from "../../../../components/ui/success-check";
 
 export default function Page() {
   const router = useRouter();
