@@ -15,7 +15,15 @@ import {
   SidebarMenuItem
 } from "@/components/ui/sidebar";
 import { useAuth } from "@/hooks/auth";
-import { User, UserRoundPlus, Calendar, Users, Tag } from "lucide-react";
+import {
+  User,
+  UserRoundPlus,
+  Calendar,
+  Users,
+  Tag,
+  Pill,
+  History
+} from "lucide-react";
 
 import { NavMain } from "./nav-main";
 
@@ -62,6 +70,16 @@ const data: MenuData = {
       title: "Agendar consulta",
       url: "/mapa",
       icon: <Calendar className="h-4 w-4" />
+    },
+    {
+      title: "Histórico de consulta",
+      url: "/dashboard/paciente/historico-consulta",
+      icon: <History className="h-4 w-4" />
+    },
+    {
+      title: "Histórico de tratamento",
+      url: "/dashboard/paciente/historico-tratamento",
+      icon: <Pill className="h-4 w-4" />
     }
   ],
 
