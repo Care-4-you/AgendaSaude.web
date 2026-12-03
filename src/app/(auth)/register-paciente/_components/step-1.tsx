@@ -2,11 +2,13 @@ import Image from "next/image";
 import { SubmitHandler } from "react-hook-form";
 
 import uploadsvg from "@/assets/upload.svg";
+import { navButtonClassName } from "@/components/layout/page-title";
 import { RHFInput } from "@/components/RHFInput";
 import { RHFSelect } from "@/components/RHFSelect";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
+import cn from "@/lib/cn";
 import { usePacientStore } from "@/lib/store/pacient-store";
 import { ArrowRight } from "lucide-react";
 
@@ -115,7 +117,10 @@ export function StepOne() {
       <div className="pt-10">
         <Button
           type="submit"
-          className=" inline-flex h-11 w-full  items-center justify-center rounded-lg bg-black hover:bg-black/80"
+          className={cn(
+            "inline-flex h-11 w-full items-center justify-center rounded-lg bg-black hover:bg-black/80",
+            navButtonClassName
+          )}
           disabled={StepOneForm.formState.isSubmitting}
         >
           Continuar

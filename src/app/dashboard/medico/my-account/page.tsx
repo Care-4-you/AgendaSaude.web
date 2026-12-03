@@ -1,9 +1,9 @@
 "use client";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useMemo, useState } from "react";
 import { SubmitHandler, useFieldArray, useWatch } from "react-hook-form";
 
+import { BackLink } from "@/components/layout/page-title";
 import { RHFInput } from "@/components/RHFInput";
 import { RHFSelect } from "@/components/RHFSelect";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,6 @@ import {
   DialogTitle
 } from "@/components/ui/dialog";
 import { useAuth } from "@/hooks/auth";
-import { ChevronLeft } from "lucide-react";
 
 import { councilsTypes, UFs } from "@/shared/utils";
 
@@ -103,15 +102,7 @@ export default function Page() {
   return (
     <div className="w-full flex-1 flex-col items-start p-8 ">
       <div className="flex w-full flex-col items-start gap-8">
-        <Link
-          href="/dashboard/medico"
-          className="mb-6 flex  items-center gap-2 text-start font-semibold text-black transition-all hover:underline"
-        >
-          <ChevronLeft size={24} strokeWidth={4} />
-          <h2 className=" w-full text-start  font-museo text-2xl font-semibold">
-            Voltar
-          </h2>
-        </Link>
+        <BackLink href="/dashboard/medico" className="mb-6" />
         <div className="flex w-full items-center justify-center">
           <div className=" relative  w-full rounded-md  bg-agenda-saude-purple-300 ">
             <div className="absolute -top-10 left-1/2 flex h-20 w-80 -translate-x-1/2 transform items-center justify-center rounded-md bg-agenda-saude-green-100">

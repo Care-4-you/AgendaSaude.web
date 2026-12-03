@@ -1,11 +1,11 @@
 "use client";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { SubmitHandler } from "react-hook-form";
 
 // eslint-disable-next-line import-helpers/order-imports
 import { UseSeachDoctor } from "@/Api/clinic/useSerachDoctor";
+import { PageTitle } from "@/components/layout/page-title";
 import { RHFInput } from "@/components/RHFInput";
 import { RHFSelect } from "@/components/RHFSelect";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,6 @@ import {
   DialogHeader,
   DialogTitle
 } from "@/components/ui/dialog";
-import { ChevronLeft } from "lucide-react";
 import { setCookie } from "nookies";
 
 import { UFs } from "@/shared/utils";
@@ -59,15 +58,9 @@ export default function Page() {
   return (
     <>
       <div className="flex  w-full flex-1 flex-col  items-start  p-8">
-        <Link
-          href="/dashboard/clinica"
-          className="mb-6 flex items-center gap-2 text-start font-semibold text-black transition-all hover:underline"
-        >
-          <ChevronLeft size={24} strokeWidth={4} />
-          <h2 className=" w-full text-start  font-museo text-2xl font-semibold">
-            Cadastrar médico
-          </h2>
-        </Link>
+        <PageTitle backHref="/dashboard/clinica" className="mb-6">
+          Cadastrar médico
+        </PageTitle>
         <form
           className="flex h-[400px] w-full  flex-col  gap-20 rounded-md bg-agenda-saude-purple-300 p-12"
           onSubmit={createDoctorForm.handleSubmit(onSubmit)}

@@ -1,5 +1,6 @@
 "use client";
 
+import { backLinkClassName } from "@/components/layout/page-title";
 import {
   Dialog,
   DialogContent,
@@ -7,6 +8,7 @@ import {
   DialogTitle
 } from "@/components/ui/dialog";
 import { SuccessCheck } from "@/components/ui/success-check";
+import cn from "@/lib/cn";
 import { formatDateLong, fromISODate } from "@/lib/date";
 import { formatCurrency } from "@/lib/format";
 import { IDoctorSlot, ISchedulingClinic } from "@/shared/interfaces/ISchedule";
@@ -129,7 +131,10 @@ export function ConfirmationDialog({
             <button
               type="button"
               onClick={onFinish}
-              className="mt-2 w-full rounded-lg bg-agenda-saude-purple-100 px-8 py-2.5 font-poppins text-sm font-semibold text-white transition-colors hover:bg-agenda-saude-purple-200 sm:w-auto"
+              className={cn(
+                "mt-2 w-full rounded-lg bg-agenda-saude-purple-100 px-8 py-2.5 font-poppins text-sm font-semibold text-white transition-colors hover:bg-agenda-saude-purple-200 sm:w-auto",
+                backLinkClassName
+              )}
             >
               Voltar ao início
             </button>

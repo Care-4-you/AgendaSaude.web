@@ -39,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${poppins.className} ${museo.variable} ${inter.className} scroll-custom antialiased`}
+        className={`${poppins.className} ${poppins.variable} ${museo.variable} ${inter.className} scroll-custom antialiased`}
       >
         <TooltipProvider>
           <AuthProvider initialToken={token} initialUser={user}>

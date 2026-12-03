@@ -1,5 +1,7 @@
 "use client";
 
+import { backLinkClassName } from "@/components/layout/page-title";
+
 interface NoClinicsPopupProps {
   onClose: () => void;
 }
@@ -30,6 +32,7 @@ const NoClinicsPopup = ({ onClose }: NoClinicsPopupProps) => {
       </p>
       <button
         onClick={onClose}
+        className={backLinkClassName}
         style={{
           backgroundColor: "#3E31AE",
           color: "white",

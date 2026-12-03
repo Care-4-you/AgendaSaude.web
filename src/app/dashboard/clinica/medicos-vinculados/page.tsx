@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import React, { useState } from "react";
 
-import { ChevronLeft } from "lucide-react";
+import { PageTitle } from "@/components/layout/page-title";
 
 import { doctors } from "../../../../shared/utils";
 
@@ -25,15 +24,9 @@ export default function DoctorPage() {
     <>
       <div className="flex  w-full flex-1 flex-col  items-start  p-8  ">
         <div className="flex w-full flex-col gap-8">
-          <Link
-            href="/dashboard/clinica"
-            className="mb-6 flex  items-center gap-2 text-start font-semibold text-black transition-all hover:underline"
-          >
-            <ChevronLeft size={24} strokeWidth={4} />
-            <h2 className=" w-full text-start  font-museo text-2xl font-semibold">
-              Médicos vinculados
-            </h2>
-          </Link>
+          <PageTitle backHref="/dashboard/clinica" className="mb-6">
+            Médicos vinculados
+          </PageTitle>
 
           <div className=" min-h-[700px] w-full rounded-md bg-agenda-saude-purple-300 ">
             <div className="flex flex-col items-center justify-center gap-2 px-5 py-16 md:px-10">

@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect } from "react";
 
+import { pageTitleClassName } from "@/components/layout/page-title";
 import { EmptyState } from "@/components/ui/empty-state";
+import cn from "@/lib/cn";
 import { useSchedulingStore } from "@/lib/store/scheduling-store";
 import { ISchedulingClinic } from "@/shared/interfaces/ISchedule";
 import { ChevronLeft } from "lucide-react";
@@ -84,7 +86,9 @@ export function SchedulingFlow({ clinic, specialty }: SchedulingFlowProps) {
           )}
 
           <div>
-            <h2 className="font-museo text-3xl font-bold text-agenda-saude-purple-200">
+            <h2
+              className={cn(pageTitleClassName, "text-agenda-saude-purple-200")}
+            >
               {heading.title}
             </h2>
             <p className="mt-1 font-poppins text-sm text-slate-500">

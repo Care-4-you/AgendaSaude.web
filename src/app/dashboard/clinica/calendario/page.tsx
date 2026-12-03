@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import React, { useState } from "react";
 
 import {
@@ -10,9 +9,11 @@ import {
 import { AppointmentCard } from "@/components/calendar-feature/AppointmentCard";
 import { ConsultCalendarCard } from "@/components/calendar-feature/ConsultCalendarCard";
 import { FilterSpecialty } from "@/components/calendar-feature/FilterSpecialty";
+import { backLinkClassName, PageTitle } from "@/components/layout/page-title";
 import { Calendar } from "@/components/ui/calendar";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FilterPills } from "@/components/ui/filter-pills";
+import cn from "@/lib/cn";
 import { formatDateBR } from "@/lib/date";
 import { DAY_PERIODS } from "@/lib/day-periods";
 import {
@@ -20,7 +21,6 @@ import {
   IShiftAvailability
 } from "@/shared/interfaces/IAppointment";
 import { ptBR } from "date-fns/locale";
-import { ChevronLeft } from "lucide-react";
 
 const MOCK_APPOINTMENTS: IAppointment[] = [
   {
@@ -242,15 +242,9 @@ export default function CalendarioPage() {
     <div className="flex  w-full flex-1 flex-col  items-start gap-4  p-8">
       {/* Header Info */}
       <div className="">
-        <Link
-          href="/dashboard/clinica"
-          className="mb-1 flex w-fit items-center gap-2 font-semibold text-black transition-all hover:underline"
-        >
-          <ChevronLeft size={24} strokeWidth={4} />{" "}
-          <span className="text-2xl font-semibold tracking-tight">
-            Calendário de Consulta
-          </span>
-        </Link>
+        <PageTitle backHref="/dashboard/clinica" className="mb-1">
+          Calendário de Consulta
+        </PageTitle>
       </div>
 
       <div className="mx-auto flex w-full  flex-col gap-10 px-6 pb-12">
@@ -340,7 +334,10 @@ export default function CalendarioPage() {
                   <div className="mt-10 flex w-full justify-center">
                     <button
                       onClick={() => setActionType(null)}
-                      className="w-full max-w-[250px] rounded-md bg-[#4E3FB4] px-10 py-3 font-bold text-white shadow-md transition-colors hover:bg-[#3D318F]"
+                      className={cn(
+                        "w-full max-w-[250px] rounded-md bg-[#4E3FB4] px-10 py-3 font-bold text-white shadow-md transition-colors hover:bg-[#3D318F]",
+                        backLinkClassName
+                      )}
                     >
                       Voltar ao Calendário
                     </button>

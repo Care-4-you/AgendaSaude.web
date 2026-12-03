@@ -2,7 +2,8 @@
 import Link from "next/link";
 import React, { useState } from "react";
 
-import { ChevronLeft, Plus } from "lucide-react";
+import { PageTitle } from "@/components/layout/page-title";
+import { Plus } from "lucide-react";
 
 import { patients } from "../../../../shared/utils";
 
@@ -24,15 +25,9 @@ export default function Page() {
     <>
       <div className="flex  w-full flex-1 flex-col  items-start  p-8 ">
         <div className="flex w-full flex-col gap-8">
-          <Link
-            href="/dashboard/clinica"
-            className="mb-6 flex  items-center gap-2 text-start font-semibold text-black transition-all hover:underline"
-          >
-            <ChevronLeft size={24} strokeWidth={4} />
-            <h2 className=" w-full text-start  font-museo text-2xl font-semibold">
-              Contato dos pacientes
-            </h2>
-          </Link>
+          <PageTitle backHref="/dashboard/clinica" className="mb-6">
+            Contato dos pacientes
+          </PageTitle>
 
           <div className="relative min-h-[700px] w-full  rounded-md bg-agenda-saude-purple-300 ">
             <div className="absolute -top-10 left-1/2 flex h-20 w-80 -translate-x-1/2 transform items-center justify-center rounded-md bg-agenda-saude-green-100">

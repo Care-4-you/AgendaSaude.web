@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 import { SubmitHandler, useWatch } from "react-hook-form";
 
+import { navButtonClassName } from "@/components/layout/page-title";
 import { RHFInput } from "@/components/RHFInput";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
+import cn from "@/lib/cn";
 import { usePacientStore } from "@/lib/store/pacient-store";
 import { ArrowRight } from "lucide-react";
 
@@ -120,14 +122,20 @@ export function StepTwo() {
         <Button
           type="button"
           variant="outline"
-          className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-white text-black hover:bg-white/90"
+          className={cn(
+            "inline-flex h-11 w-full items-center justify-center rounded-lg bg-white text-black hover:bg-white/90",
+            navButtonClassName
+          )}
           onClick={prevStep}
         >
           Voltar
         </Button>
         <Button
           type="submit"
-          className=" inline-flex h-11 w-full  items-center justify-center rounded-lg bg-black hover:bg-black/80"
+          className={cn(
+            "inline-flex h-11 w-full items-center justify-center rounded-lg bg-black hover:bg-black/80",
+            navButtonClassName
+          )}
           disabled={StepTwoForm.formState.isSubmitting}
         >
           Continuar
