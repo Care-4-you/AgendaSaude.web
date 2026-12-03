@@ -1,13 +1,12 @@
+import {
+  ChoiceOverview,
+  ChoiceOverviewOption
+} from "@/components/layout/choice-overview";
 import { Activity, CheckCircle2 } from "lucide-react";
 
 import { TREATMENT_HISTORY_PATH } from "../_utils/treatment-rules";
 
-import {
-  HistoryOverview,
-  HistoryOverviewOption
-} from "../../_components/history/history-overview";
-
-const OPTIONS: HistoryOverviewOption[] = [
+const OPTIONS: ChoiceOverviewOption[] = [
   {
     href: `${TREATMENT_HISTORY_PATH}?status=em-andamento`,
     title: "Em andamento",
@@ -33,7 +32,7 @@ const OPTIONS: HistoryOverviewOption[] = [
 /** Tela de entrada: o paciente escolhe qual lista quer ver. */
 export function TreatmentOverview() {
   return (
-    <HistoryOverview
+    <ChoiceOverview
       heading="Quais tratamentos você quer ver?"
       description="Acompanhe seus tratamentos, as orientações do profissional e os exames anexados."
       options={OPTIONS}

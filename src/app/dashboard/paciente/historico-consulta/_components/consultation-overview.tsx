@@ -1,13 +1,12 @@
+import {
+  ChoiceOverview,
+  ChoiceOverviewOption
+} from "@/components/layout/choice-overview";
 import { CalendarClock, CheckCircle2 } from "lucide-react";
 
 import { CONSULTATION_HISTORY_PATH } from "../_utils/consultation-rules";
 
-import {
-  HistoryOverview,
-  HistoryOverviewOption
-} from "../../_components/history/history-overview";
-
-const OPTIONS: HistoryOverviewOption[] = [
+const OPTIONS: ChoiceOverviewOption[] = [
   {
     href: `${CONSULTATION_HISTORY_PATH}?status=agendada`,
     title: "Agendadas",
@@ -33,7 +32,7 @@ const OPTIONS: HistoryOverviewOption[] = [
 /** Tela de entrada: o paciente escolhe qual lista quer ver. */
 export function ConsultationOverview() {
   return (
-    <HistoryOverview
+    <ChoiceOverview
       heading="Quais consultas você quer ver?"
       description="Escolha uma opção para acompanhar suas consultas."
       options={OPTIONS}

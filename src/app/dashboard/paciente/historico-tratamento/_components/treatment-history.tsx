@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { ChoiceTabs } from "@/components/layout/choice-tabs";
 import { useAuth } from "@/hooks/auth";
 import { TreatmentStatus } from "@/shared/interfaces/ITreatment";
 import { CalendarCheck, FileSearch, RefreshCw } from "lucide-react";
@@ -19,7 +20,6 @@ import {
   HistoryNotice
 } from "../../_components/history/history-feedback";
 import { HistoryPagination } from "../../_components/history/history-pagination";
-import { HistoryTabs } from "../../_components/history/history-tabs";
 import { YearSelect } from "../../_components/history/year-select";
 import { TreatmentCard } from "./treatment-card";
 
@@ -144,7 +144,7 @@ export function TreatmentHistory({ status }: TreatmentHistoryProps) {
 
   return (
     <section ref={listRef} className="flex scroll-mt-24 flex-col gap-5">
-      <HistoryTabs
+      <ChoiceTabs
         basePath={TREATMENT_HISTORY_PATH}
         options={TREATMENT_TABS}
         current={status}

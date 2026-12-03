@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 
-import { Plus, Search } from "lucide-react";
-
-import { cn } from "@/lib/utils";
+import { FilterPills } from "@/components/ui/filter-pills";
+import { Plus } from "lucide-react";
 
 interface FilterSpecialtyProps {
   options: string[];
@@ -11,73 +10,66 @@ interface FilterSpecialtyProps {
   onAddOption: (option: string) => void;
 }
 
+/** Escolha da especialidade, com a opção de cadastrar uma nova na hora. */
 export function FilterSpecialty({
   options,
   selectedOption,
   onChange,
   onAddOption
 }: FilterSpecialtyProps) {
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [searchValue, setSearchValue] = useState("");
+  const [isAdding, setIsAdding] = useState(false);
+  const [newOption, setNewOption] = useState("");
+
+  const closeInput = () => {
+    setNewOption("");
+    setIsAdding(false);
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && searchValue.trim() !== "") {
-      onAddOption(searchValue.trim());
-      setSearchValue("");
-      setIsSearchOpen(false); // optionally close it
+    if (e.key === "Escape") closeInput();
+
+    if (e.key === "Enter" && newOption.trim() !== "") {
+      onAddOption(newOption.trim());
+      onChange(newOption.trim());
+      closeInput();
     }
   };
 
   return (
-    <div className="flex w-full flex-col items-start gap-4 md:w-auto md:flex-row md:items-center">
-      <span
-        className={cn(
-          "min-w-[200px] whitespace-nowrap text-xl font-extrabold transition-colors md:text-2xl",
-          selectedOption ? "text-gray-900" : "text-gray-300"
-        )}
-      >
-        Qual especialidade?
+    <div className="flex flex-wrap items-center gap-3">
+      <span className="font-poppins text-sm font-semibold text-agenda-saude-purple-200">
+        Especialidade:
       </span>
 
-      <div className="flex flex-col gap-2">
-        <div className="flex w-fit items-center gap-2 rounded-md border border-gray-400 bg-transparent p-2">
-          {options.map((option) => (
-            <button
-              key={option}
-              onClick={() => onChange(option)}
-              className={cn(
-                "flex items-center justify-center rounded border px-3 py-1.5 text-xs font-bold transition-colors",
-                selectedOption === option
-                  ? "border-[#4E3FB4] bg-[#4E3FB4] text-white"
-                  : "border-black bg-white text-black hover:bg-gray-100"
-              )}
-            >
-              {option}
-            </button>
-          ))}
-          <button
-            onClick={() => setIsSearchOpen(!isSearchOpen)}
-            className="ml-2 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-black text-white"
-          >
-            <Plus size={14} strokeWidth={3} />
-          </button>
-        </div>
+      <FilterPills
+        aria-label="Especialidade"
+        options={options.map((option) => ({ value: option, label: option }))}
+        value={selectedOption}
+        onChange={onChange}
+      />
 
-        {isSearchOpen && (
-          <div className="flex w-full items-center gap-2 rounded-md border border-gray-400 bg-transparent p-2 px-3">
-            <Search size={18} className="text-black" />
-            <div className="mx-1 h-5 w-[1px] bg-gray-300"></div>
-            <input
-              type="text"
-              placeholder="Adicionar especialidade..."
-              value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
-              onKeyDown={handleKeyDown}
-              className="w-full bg-transparent text-sm font-semibold text-black outline-none"
-            />
-          </div>
-        )}
-      </div>
+      {isAdding ? (
+        <input
+          type="text"
+          autoFocus
+          aria-label="Nova especialidade"
+          placeholder="Nova especialidade e Enter"
+          value={newOption}
+          onChange={(e) => setNewOption(e.target.value)}
+          onKeyDown={handleKeyDown}
+          onBlur={() => newOption.trim() === "" && closeInput()}
+          className="w-56 rounded-full border border-slate-300 bg-white px-4 py-1.5 font-poppins text-sm text-slate-700 outline-none focus:border-agenda-saude-purple-100"
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setIsAdding(true)}
+          className="flex items-center gap-1 rounded-full border border-dashed border-slate-300 px-4 py-1.5 font-poppins text-sm font-semibold text-slate-500 transition-colors hover:border-agenda-saude-purple-100 hover:text-agenda-saude-purple-100"
+        >
+          <Plus size={14} strokeWidth={2.5} />
+          Adicionar
+        </button>
+      )}
     </div>
   );
 }

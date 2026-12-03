@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import cn from "@/lib/cn";
 
-export interface HistoryOverviewOption {
+export interface ChoiceOverviewOption {
   href: string;
   title: string;
   description: string;
@@ -14,18 +14,21 @@ export interface HistoryOverviewOption {
   ctaClassName: string;
 }
 
-interface HistoryOverviewProps {
+interface ChoiceOverviewProps {
   heading: string;
   description: string;
-  options: HistoryOverviewOption[];
+  options: ChoiceOverviewOption[];
 }
 
-/** Tela de entrada dos históricos: o paciente escolhe qual lista quer ver. */
-export function HistoryOverview({
+/**
+ * Primeira tela de uma funcionalidade com mais de uma ação: a pessoa escolhe
+ * por onde começar. Depois troca de ação pelas abas (ChoiceTabs).
+ */
+export function ChoiceOverview({
   heading,
   description,
   options
-}: HistoryOverviewProps) {
+}: ChoiceOverviewProps) {
   return (
     <section className="flex flex-col gap-6">
       <div>
