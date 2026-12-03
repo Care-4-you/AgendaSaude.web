@@ -100,5 +100,6 @@ export function middleware(req: NextRequest) {
 
 // Definir as rotas que o middleware deve verificar
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"]
+  // static/ são arquivos de public/ (ex.: exames de exemplo) e não passam pela checagem de rotas
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|static/).*)"]
 };
